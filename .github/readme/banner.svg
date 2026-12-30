@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-labelledby="name detail">
+  <title id="name">FinGPT Learn · 金融文本情绪分析复现</title>
+  <desc id="detail">从一句金融新闻出发，辨别负面、中性和正面情绪。</desc>
+  <defs>
+    <linearGradient id="plum" x2="1" y2=".45"><stop stop-color="#24152f"/><stop offset=".73" stop-color="#4a2143"/><stop offset="1" stop-color="#37172e"/></linearGradient>
+    <radialGradient id="blush" cx=".67" cy=".35"><stop stop-color="#e692ac" stop-opacity=".28"/><stop offset="1" stop-color="#ffbd7c" stop-opacity="0"/></radialGradient>
+    <pattern id="type" width="70" height="76" patternUnits="userSpaceOnUse"><circle cx="26" cy="19" r="1.8" fill="#fac7cc"/><circle cx="62" cy="57" r="1.1" fill="#c69dc5"/></pattern>
+    <linearGradient id="thread"><stop stop-color="#fadaf1"/><stop offset="1" stop-color="#f1a2b0"/></linearGradient>
+    <style>@media (prefers-reduced-motion:reduce){.live{display:none}}</style>
+  </defs>
+  <rect width="1280" height="380" rx="24" fill="url(#plum)"/>
+  <rect width="1280" height="380" rx="24" fill="url(#type)" opacity=".2"/>
+  <rect class="live" width="1280" height="380" rx="24" fill="url(#blush)">
+    <animate attributeName="opacity" values=".28;.83;.28" dur="10s" repeatCount="indefinite"/>
+  </rect>
+  <g fill="none" stroke="#e6afcd" stroke-width="1.5" opacity=".21">
+    <path d="M594 0Q714 78 754 190T921 380M637 0Q741 82 787 190T977 380M679 0Q764 81 820 190T1041 380"/>
+    <path d="M1118 0Q1148 82 1280 105M1172 0Q1211 54 1280 67M1086 380Q1168 301 1280 291"/>
+  </g>
+  <!-- One sentence branches into the three labels used by the benchmark. -->
+  <g transform="translate(963 190)" stroke-linejoin="round" stroke-linecap="round">
+    <g fill="none" stroke="url(#thread)" stroke-width="5">
+      <path d="M-57 0C44 0 -29-108 84-108M-57 0C18 0 38 0 84 0M-57 0C44 0 -29 108 84 108"/>
+    </g>
+    <path d="M-198-68H-86Q-56-68-56-38V32Q-56 62-86 62H-140L-196 96V62H-198Q-228 62-228 32V-38Q-228-68-198-68Z" fill="#452044" stroke="#fbe0ea" stroke-width="6"/>
+    <path d="M-192-27H-95M-192-2H-129M-192 23H-109" stroke="#ffe6ee" stroke-width="8"/>
+    <path class="live" d="M-192-2H-130" stroke="#ffa5af" stroke-width="9" stroke-dasharray="64"><animate attributeName="stroke-dashoffset" values="64;0;0;64" dur="5.5s" repeatCount="indefinite"/></path>
+    <rect x="82" y="-146" width="128" height="76" rx="28" fill="#ffa89f"/>
+    <rect x="82" y="-38" width="128" height="76" rx="28" fill="#d9c3ff"/>
+    <rect x="82" y="70" width="128" height="76" rx="28" fill="#98efd2"/>
+    <path d="M125-108H165M125-8H165M125 8H165M125 108H165M145 88V128" fill="none" stroke="#38142e" stroke-width="8"/>
+    <circle class="live" r="6" fill="#fff5e8"><animateMotion path="M-57 0C44 0 -29 108 78 108" dur="4s" repeatCount="indefinite"/></circle>
+  </g>
+  <text x="73" y="190" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="94" letter-spacing="-3" fill="#fff4ed">FinGPT<tspan fill="#ffb7a8" font-weight="400"> Learn</tspan></text>
+  <text x="79" y="270" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="39" letter-spacing="4" fill="#f8dbed">金融文本情绪分析复现</text>
+  <circle class="live" cx="140" cy="129" r="6.7" fill="#ffc8aa"><animate attributeName="opacity" values="0;.9;0" dur="5s" repeatCount="indefinite"/></circle>
+</svg>

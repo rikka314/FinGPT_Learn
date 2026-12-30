@@ -1,52 +1,38 @@
-# FinGPT Learn
+![FinGPT Learn · 金融文本情绪分析复现](.github/readme/banner.svg)
 
-这是一个面向学习与简历展示的 FinGPT 金融文本情绪分析复现项目。原始上游项目来自 [AI4Finance-Foundation/FinGPT](https://github.com/AI4Finance-Foundation/FinGPT)，本仓库重点保留个人复现层、实验脚本、结果记录和错误分析，便于查阅者快速检查我实际完成的工作。
+**一条金融新闻表达的是负面、中性还是正面情绪？** 这个项目复现了 [FinGPT](https://github.com/AI4Finance-Foundation/FinGPT) 的金融文本分类流程，并逐条检查模型答错或无法解析的输出。
 
-## Project Focus
+[复现指南](student_local/README.md) · [实测记录](student_local/results.md) · [错误分析](student_local/error_analysis.md) · [原始预测](student_local/outputs/fpb_benchmark_hf_32_20260522.csv)
 
-- 任务：金融文本情绪分类。
-- 数据集：Financial PhraseBank `sentences_50agree`。
-- 标签：`negative`、`neutral`、`positive`。
-- 本地复现层：`student_local/`。
-- 主要目标：跑通最小训练与评估闭环，而不是维护完整上游 FinGPT。
+## 32 条测试样本的分类结果
 
-## What Is Included
+使用 HF 后端加载 FinGPT LoRA，在 Financial PhraseBank 的 `sentences_50agree` 子集上固定 `seed=42`，取测试切分的前 32 条。**8 条分类正确，13 条分错，另有 11 条无法解析。** 后两类合计 24 条错误。
 
-| path | purpose |
+| Accuracy | Macro F1 | Weighted F1 |
+| ---: | ---: | ---: |
+| 0.2500 | 0.2222 | 0.3125 |
+
+[![混淆矩阵。行是真实标签，列是预测标签，最后一列是未解析输出](student_local/outputs/fpb_benchmark_hf_32_20260522_confusion_matrix.svg)](student_local/outputs/fpb_benchmark_hf_32_20260522_confusion_matrix.csv)
+
+三类标签为 `negative`、`neutral` 和 `positive`。图中最后一列 `unparsed` 表示无法解析的预测。可查看[混淆矩阵原表](student_local/outputs/fpb_benchmark_hf_32_20260522_confusion_matrix.csv)，也可以交叉核对[指标 JSON](student_local/outputs/fpb_benchmark_hf_32_20260522_metrics.json) 和 [24 条错误样本](student_local/outputs/fpb_benchmark_hf_32_20260522_errors.csv)。
+
+## 复现范围
+
+本仓库用于个人学习与项目展示，保留了 [student_local](student_local/) 下的复现实验和分析。上游完整代码由 [AI4Finance Foundation](https://github.com/AI4Finance-Foundation/FinGPT) 维护。
+
+- **评估**只覆盖这 32 条样本，结果不能代表完整数据集上的模型性能。
+- **训练**单独用 8 条样本验证 QLoRA 训练、保存和重新加载流程。这组测试没有验证微调带来的性能提升。
+- **运行环境**需自行准备。模型权重、数据缓存、checkpoint 和本地环境均未上传。
+
+| 想查看的内容 | 入口 |
 | --- | --- |
-| `student_local/README.md` | 本地复现入口，包含环境、数据、运行命令和已知限制。 |
-| `student_local/run_sentiment_inference.py` | HF/LoRA 金融情绪推理入口。 |
-| `student_local/run_sentiment_benchmark.py` | benchmark 脚本，输出 metrics、confusion matrix 和 error cases。 |
-| `student_local/train_sentiment_qlora.py` | QLoRA sanity training 脚本。 |
-| `student_local/results.md` | 已验证结果汇总。 |
-| `student_local/error_analysis.md` | 首版错误样本分析。 |
-| `WORKLOG.md` | 复现过程、命令、产物和限制记录。 |
-| `AI_CONTEXT.md` | 项目长期上下文和协作规则。 |
+| 环境、数据准备与运行限制 | [本地复现指南](student_local/README.md) |
+| HF / LoRA 情绪推理 | [run_sentiment_inference.py](student_local/run_sentiment_inference.py) |
+| 评估、混淆矩阵与错误样本 | [run_sentiment_benchmark.py](student_local/run_sentiment_benchmark.py) |
+| QLoRA 小样本训练 | [train_sentiment_qlora.py](student_local/train_sentiment_qlora.py) |
+| 实验记录与协作约定 | [工作日志](WORKLOG.md) · [项目上下文](AI_CONTEXT.md) |
 
-## Verified Results
-
-首版 HF FinGPT LoRA benchmark 基于 Financial PhraseBank 固定 `seed=42` 测试切分前 32 条样本：
-
-| backend | samples | accuracy | macro F1 | weighted F1 | unparsed predictions | error cases |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| hf | 32 | 0.2500 | 0.2222 | 0.3125 | 11 | 24 |
-
-结果文件：
-
-- `student_local/results.md`
-- `student_local/outputs/fpb_benchmark_hf_32_20260522_metrics.json`
-- `student_local/outputs/fpb_benchmark_hf_32_20260522_confusion_matrix.csv`
-- `student_local/outputs/fpb_benchmark_hf_32_20260522_errors.csv`
-- `student_local/error_analysis.md`
-
-## Important Boundaries
-
-- 当前结果是小样本复现证据，不是高性能模型结果。
-- QLoRA 训练是 8 条训练样本的 sanity check，只证明训练链路可运行。
-- 大模型权重、数据缓存、checkpoint 和本地运行环境没有上传到仓库。
-- 上游 FinGPT 的完整代码请参考原始仓库；本仓库用于展示我个人完成的复现闭环和实验记录。
-
-## Quick Start
+## 快速开始
 
 ```bash
 cd student_local

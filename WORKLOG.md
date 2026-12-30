@@ -491,3 +491,5 @@
 - 命令：`python -m pytest tests\test_news_factor.py`
   - 作用：尝试运行新增单元测试。
   - 结果：当前 Windows Python 环境缺少 `pytest`，报 `No module named pytest`，因此 pytest 未实际运行。
+
+- 2026-12-31 更新 README 展示和封面，链接已归档的 32 条预测、混淆矩阵和错误分析，未重新运行训练或评估。
